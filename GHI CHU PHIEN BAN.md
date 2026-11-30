@@ -1,3 +1,12 @@
+# ver15 – app 1.12.0 (30/11/2026) – Màn Các dự án, phân hệ theo loại hình (GĐ C)
+- **Màn "Các dự án"** (nút đầu thanh trên, hiện khi Sổ dự án có từ 2 dự án):
+  - Thẻ từng dự án: ảnh đại diện, mã, loại hình, tình trạng, 3 chỉ tiêu chính hiện hành, thanh tiến độ (thực tế và kế hoạch), dải mốc giai đoạn hiện tại kèm mốc tiếp theo, cảnh báo việc chậm và chỉ tiêu lệch; nút Mở dự án / Đưa vào app.
+  - Ô tổng: số dự án, tổng TMĐT hiện hành (tỷ đồng), tổng việc chậm, tổng chỉ tiêu lệch. Lọc theo nhóm loại hình; bảng thống kê theo nhóm.
+  - Số liệu lấy từ Sổ dự án (mỗi dự án tự ghi tóm tắt khi được mở và sửa); ảnh thu nhỏ 320px cũng ghi vào Sổ để máy khác thấy.
+- **Phân hệ theo loại hình:** tab chuyên ngành (hiện có tab GPMB) chỉ hiện khi loại hình dự án có phân hệ đó; tab Dự án có thẻ "Phân hệ" để bật/tắt riêng cho từng dự án hoặc trả về theo loại hình. Tắt tab không xoá dữ liệu.
+- **Báo cáo các dự án:** Excel mỗi dự án một dòng và sheet theo nhóm, lưu vào `00. APP QLDA - CHUNG\bao-cao` (hoặc tải về). Có ở màn Các dự án và tab Báo cáo.
+- File mới: `cac-du-an.js`.
+
 # ver14 – app 1.11.0 (30/11/2026) – Nhiều dự án (GĐ B)
 - **Thư mục Tập đoàn (Cài đặt):** kết nối thư mục chứa các thư mục dự án (trên máy: chọn thư mục; Google Drive: dán link, hoặc để trống thì lấy thư mục cha của dự án đang mở trên Drive).
   - App quét các thư mục dạng `(N. MÃ) Tên dự án` và lập **Sổ dự án** `00. APP QLDA - CHUNG\so-du-an.json`: mã, tên, loại hình, trạng thái (đang mở / đã vào app / chưa vào app / không thấy thư mục), tóm tắt (TMĐT, tiến độ, việc chậm, chỉ tiêu lệch, mốc tiếp theo). Thư mục khác dạng tên thì bỏ qua.

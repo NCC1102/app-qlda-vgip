@@ -236,3 +236,20 @@ svg text{fill:var(--phu);font-size:11px}
 .chon-du-an{max-width:240px;border:1px solid var(--vien);background:var(--the);border-radius:6px;padding:4px 6px;font-size:13px;color:var(--chu)}
 @media (max-width:760px){.chon-du-an{max-width:150px}}
 .td-bang{min-width:680px}
+/* 1.12.0 – các dự án */
+.cda-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.cda-the{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cda-the.dang-mo{border-color:var(--chinh2)}
+.cda-anh{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--vien2);border-bottom:1px solid var(--vien)}
+.cda-anh.trong{display:flex;align-items:center;justify-content:center;color:var(--chinh)}
+.cda-anh.trong svg{width:22%;height:auto}
+.cda-than{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cda-than h3{margin:0;font-size:15px;line-height:1.35}
+.cda-than .chips{display:flex;gap:6px;flex-wrap:wrap}
+.cda-so{margin:2px 0;display:grid;gap:2px}
+.cda-so div{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.cda-so dt{color:var(--phu)} .cda-so dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.cda-the .moc-da .moc{cursor:default}
+.cda-chan{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.cda-bang .num{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.cda-luoi{grid-template-columns:1fr}}

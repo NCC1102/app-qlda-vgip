@@ -153,6 +153,7 @@ Mỗi mốc gắn **mã bước chuẩn** của thư viện công việc. Ngày 
 3. Chuyển thư viện bước chuẩn và VBPL về `00. APP QLDA - CHUNG`.
 
 **GĐ C, app 1.12.0: Danh mục dự án**
+> **Đã làm 30/11/2026** (thử trên máy với thư mục Tập đoàn giả lập). Màn tên "Các dự án", file `cac-du-an.js`. Phân hệ hiện chỉ có tab GPMB tương ứng; thuê đất, PPA chưa có tab riêng. Báo cáo gộp là Excel lấy từ Sổ dự án.
 1. Màn Danh mục: thẻ có ảnh, tình trạng, dải mốc, TMĐT hiện hành, cảnh báo; thống kê theo nhóm.
 2. Bật và tắt phân hệ theo loại hình.
 3. Báo cáo gộp nhiều dự án.
