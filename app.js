@@ -2,7 +2,7 @@
 /* App QLDA – quản lý dự án (dữ liệu mỗi dự án nằm trong thư mục dự án)
    Dữ liệu: IndexedDB (đệm) + "00. APP QLDA\du-lieu.json" trong thư mục dự án (Google Drive). */
 
-const PHIEN_BAN_APP = '1.10.0';
+const PHIEN_BAN_APP = '1.11.0';
 
 /* ============================== tiện ích ============================== */
 const $ = (s, el = document) => el.querySelector(s);
@@ -359,6 +359,12 @@ async function layFile(rel) {
   const phan = rel.split('\\').filter(Boolean); let dir = FS.goc;
   for (const p of phan.slice(0, -1)) dir = await conTheoTen(dir, p, 'dir');
   return (await conTheoTen(dir, phan[phan.length - 1], 'file')).getFile();
+}
+// File dùng chung (thư viện bước chuẩn, cơ sở VBPL…): ưu tiên bản trong "00. APP QLDA" của dự án,
+// không có thì lấy ở "00. APP QLDA - CHUNG" của thư mục Tập đoàn (FS.chung, do nhieu-du-an.js gắn).
+async function layFileApp(ten) {
+  try { return await FS.app.getFileHandle(ten); }
+  catch (e) { if (FS.chung) return FS.chung.getFileHandle(ten); throw e; }
 }
 function duongDanDayDu(rel) { return (D.caiDat.duongDanGoc || '').replace(/\\$/, '') + '\\' + rel; }
 async function chep(text, tb = 'Đã chép.') {

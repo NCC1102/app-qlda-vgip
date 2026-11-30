@@ -1,3 +1,13 @@
+# ver14 – app 1.11.0 (30/11/2026) – Nhiều dự án (GĐ B)
+- **Thư mục Tập đoàn (Cài đặt):** kết nối thư mục chứa các thư mục dự án (trên máy: chọn thư mục; Google Drive: dán link, hoặc để trống thì lấy thư mục cha của dự án đang mở trên Drive).
+  - App quét các thư mục dạng `(N. MÃ) Tên dự án` và lập **Sổ dự án** `00. APP QLDA - CHUNG\so-du-an.json`: mã, tên, loại hình, trạng thái (đang mở / đã vào app / chưa vào app / không thấy thư mục), tóm tắt (TMĐT, tiến độ, việc chậm, chỉ tiêu lệch, mốc tiếp theo). Thư mục khác dạng tên thì bỏ qua.
+  - Có thư mục dự án mới: bấm "Quét lại" rồi **"Đưa vào app…"**: app chỉ **tạo** các thư mục còn thiếu theo cây mẫu, file thông số mẫu và `00. APP QLDA\du-lieu.json` khung; không đổi tên, không di chuyển, không ghi đè.
+- **Ô chọn dự án** trên thanh trên: chuyển dự án; app ghi xong dự án đang mở rồi mới mở dự án khác. Chưa nối được thư mục thì mở bản lưu trên trình duyệt.
+- **Chặn ghi chéo:** không ghi `du-lieu.json` khi mã dự án trong dữ liệu khác mã của thư mục đang kết nối (báo xung đột).
+- Thư viện bước chuẩn và cơ sở VBPL: dự án nào không có bản riêng trong `00. APP QLDA` thì dùng bản trong `00. APP QLDA - CHUNG`.
+- Google Drive: khi chưa dán link, app tự tìm thư mục của dự án đang mở (không còn tên Văn Giang ghi cứng).
+- File mới: `nhieu-du-an.js`.
+
 # ver13 – app 1.10.0 (30/11/2026) – Thông tin dự án, bộ mốc, chuẩn bị đa dự án (GĐ A)
 - **Tab "Dự án" (mới):** thông tin dự án đọc từ thư mục `00. Thông tin dự án` trong thư mục dự án:
   - Thông số theo thời điểm đọc từ `thong-tin-du-an.xlsx` (sheet "Thông số": Ngày, Chỉ tiêu, Giá trị, Đơn vị, Loại số liệu, Căn cứ, Ghi chú). Mỗi lần thay đổi là một dòng mới; dòng cũ là lịch sử.

@@ -14,7 +14,7 @@ async function napThuVienCV(baoTin) {
   if (!FS.ketNoi) { if (baoTin) thongBao('Chưa kết nối thư mục dự án.', 'canh'); return; }
   TV_DANG = true;
   try {
-    const f = await FS.app.getFileHandle(TEP_THU_VIEN);
+    const f = await layFileApp(TEP_THU_VIEN);
     const data = JSON.parse(await (await f.getFile()).text());
     if (data?.loai !== 'thu-vien-cong-viec' || !Array.isArray(data.buoc)) throw new Error('file không đúng cấu trúc thư viện');
     TV = data; TV_LOI = ''; await KHO.dat('thu-vien', data);

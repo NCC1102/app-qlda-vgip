@@ -18,7 +18,7 @@ async function napVBPL(baoTin) {
   if (!FS.ketNoi) { if (baoTin) thongBao('Chưa kết nối thư mục dự án.', 'canh'); return; }
   VBPL_DANG = true;
   try {
-    const f = await FS.app.getFileHandle(TEP_VBPL);
+    const f = await layFileApp(TEP_VBPL);
     const data = JSON.parse(await (await f.getFile()).text());
     if (data?.loai !== 'vbpl-bds' || !Array.isArray(data.vanBan)) throw new Error('file không đúng cấu trúc');
     VBPL = data; VBPL._daDoc = true; VBPL_LOI = ''; _ktlCache = null; await KHO.dat('vbpl', data);

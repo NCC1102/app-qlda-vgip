@@ -1,6 +1,6 @@
 // Bộ nhớ đệm để app mở được khi mất mạng (chỉ hoạt động khi chạy qua http://localhost).
-const BAN = 'qlda-vgip-v22';
-const TEP = ['./', './index.html', './app.js', './tien-do.js', './gd2.js', './drive.js', './hoso-moi.js', './vong-doi.js', './kiem-tra-luat.js', './danh-muc.js', './du-an.js', './style.css', './du-lieu-goc.js', './icon.svg', './manifest.webmanifest'];
+const BAN = 'qlda-vgip-v23';
+const TEP = ['./', './index.html', './app.js', './tien-do.js', './gd2.js', './drive.js', './hoso-moi.js', './vong-doi.js', './kiem-tra-luat.js', './danh-muc.js', './du-an.js', './nhieu-du-an.js', './style.css', './du-lieu-goc.js', './icon.svg', './manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(BAN).then(c => c.addAll(TEP))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== BAN).map(k => caches.delete(k))))); self.clients.claim(); });
 // Ưu tiên mạng (luôn lấy bản mới nhất), mất mạng thì dùng bản đệm.

@@ -147,6 +147,7 @@ Mỗi mốc gắn **mã bước chuẩn** của thư viện công việc. Ngày 
 4. Bỏ chữ cố định về tên dự án; chuyển `mauThamKhao` khỏi repo.
 
 **GĐ B, app 1.11.0: nhiều dự án**
+> **Đã làm 30/11/2026** (thử trên máy với thư mục Tập đoàn giả lập 2 dự án). Khác phương án: khoá trình duyệt cũ giữ cho dự án đang mở, dự án khác cất ở `<khoá>@<MÃ>` (không phải đổi tên khoá). Đã chép thư viện bước chuẩn và VBPL vào `00. APP QLDA - CHUNG` trên Drive. Tiến Thắng đưa vào app bằng nút "Đưa vào app…" sau khi kết nối thư mục Tập đoàn.
 1. Kết nối thư mục Tập đoàn; quét dự án; Sổ dự án; bộ chọn dự án; khoá lưu trữ theo dự án.
 2. "Thư mục dự án mới → Đưa vào app": tạo các thư mục còn thiếu theo cây mẫu và `00. APP QLDA` khung. Áp dụng đầu tiên cho KCN Tiến Thắng.
 3. Chuyển thư viện bước chuẩn và VBPL về `00. APP QLDA - CHUNG`.

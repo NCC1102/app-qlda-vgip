@@ -10,7 +10,8 @@ const GD_FOLDER = 'application/vnd.google-apps.folder';
 const GD_API = 'https://www.googleapis.com/drive/v3/files';
 // Client ID mặc định của app QLDA VGIP (không phải mật khẩu: Google chỉ chấp nhận từ https://ncc1102.github.io và tài khoản trong danh sách Test users).
 const GD_CLIENT_ID_MAC_DINH = '398259192450-7tigs167ucv4c0n4pmp2s5v1a4fknqmp.apps.googleusercontent.com';
-const GD_TEN_THU_MUC = '(1. VGIP) KCN Văn Giang';
+// Tên thư mục dự án để tự tìm trên Drive khi chưa dán link: theo Sổ dự án, không có thì theo đường dẫn gốc đã khai báo.
+const gdTenThuMuc = () => (typeof TD !== 'undefined' && TD.so?.duAn?.find(x => x.ma === D?.duAn?.ma)?.thuMuc) || (D?.caiDat?.duongDanGoc || '').split(String.fromCharCode(92)).filter(Boolean).pop() || '';
 const GD = { clientId: LS.lay('gd-client-id', '') || GD_CLIENT_ID_MAC_DINH, token: null, het: 0, tc: null, choToken: null };
 
 function napScript(src) {
@@ -171,10 +172,10 @@ function veCaiDatDrive() {
     <p class="nho">${dangDrive ? `<span class="chip st-xong">Đang dùng Google Drive</span> <b>${esc(FS.goc.name)}</b>` : FS.driveCho ? `<span class="chip st-canh">Cần đăng nhập lại</span> ${esc(FS.driveCho.name)}` : 'Không cần cài Google Drive trên máy. Đăng nhập Google ngay trong app, app đọc/ghi thẳng thư mục dự án trên Drive.'}</p>
     <div class="form">
       <label class="rong">OAuth Client ID (tạo một lần trong Google Cloud Console – xem hướng dẫn)<input id="gd-cid" value="${esc(GD.clientId)}" placeholder="xxxxxxxx.apps.googleusercontent.com"></label>
-      <label class="rong">Link thư mục dự án trên Google Drive (để trống: app tự tìm thư mục "${esc(GD_TEN_THU_MUC)}")<input id="gd-link" value="${esc(LS.lay('gd-link', ''))}" placeholder="https://drive.google.com/drive/folders/…"></label>
+      <label class="rong">Link thư mục dự án trên Google Drive (để trống: app tự tìm thư mục "${esc(gdTenThuMuc())}")<input id="gd-link" value="${esc(LS.lay('gd-link', ''))}" placeholder="https://drive.google.com/drive/folders/…"></label>
     </div>
     <div class="cong-cu" style="margin-top:8px"><button class="nut chinh" data-act="gd-ket-noi">${dangDrive ? 'Kết nối lại' : 'Đăng nhập Google và kết nối'}</button>${dangDrive ? '<button class="nut" data-act="quet">Quét hồ sơ</button><button class="nut" data-act="gd-ngat">Ngắt Google Drive</button>' : ''}</div>
-    <p class="muted nho">Mở thư mục <b>(1. VGIP) KCN Văn Giang</b> trên drive.google.com, chép link trên thanh địa chỉ dán vào ô trên. App chỉ lưu dữ liệu vào thư mục con <b>${esc(D.caiDat.thuMucApp)}</b> và thêm file mới khi bạn chọn; không sửa, không xoá hồ sơ khác. Mỗi lần mở app cần bấm "Kết nối lại" (Google cấp quyền theo phiên 1 giờ, tự gia hạn khi đang dùng).</p></div>`;
+    <p class="muted nho">Mở thư mục dự án trên drive.google.com, chép link trên thanh địa chỉ dán vào ô trên. App chỉ lưu dữ liệu vào thư mục con <b>${esc(D.caiDat.thuMucApp)}</b> và thêm file mới khi bạn chọn; không sửa, không xoá hồ sơ khác. Mỗi lần mở app cần bấm "Kết nối lại" (Google cấp quyền theo phiên 1 giờ, tự gia hạn khi đang dùng).</p></div>`;
 }
 
 Object.assign(HD, {
@@ -186,11 +187,12 @@ Object.assign(HD, {
     let id = gdIdTuLink(link) || FS.driveCho?.id;
     if (!id) {
       // Chưa dán link: tìm thư mục dự án theo tên trên Drive của tài khoản đăng nhập.
+      if (!gdTenThuMuc()) return thongBao('Dán link thư mục dự án trên Google Drive vào ô trên (hoặc kết nối thư mục Tập đoàn để chọn dự án).', 'canh', 8000);
       try {
         if (!GD.token || Date.now() > GD.het - 60000) await gdLayToken();
-        const q = encodeURIComponent(`name='${gdQ(GD_TEN_THU_MUC)}' and mimeType='${GD_FOLDER}' and trashed=false`);
+        const q = encodeURIComponent(`name='${gdQ(gdTenThuMuc())}' and mimeType='${GD_FOLDER}' and trashed=false`);
         const ds = (await gdJson(`${GD_API}?q=${q}&fields=files(id,name,modifiedTime)&pageSize=10&${GD_CHUNG}`)).files || [];
-        if (!ds.length) return thongBao(`Không tìm thấy thư mục "${GD_TEN_THU_MUC}" trên Drive của tài khoản này. Dán link thư mục vào ô trên.`, 'canh', 8000);
+        if (!ds.length) return thongBao(`Không tìm thấy thư mục "${gdTenThuMuc()}" trên Drive của tài khoản này. Dán link thư mục vào ô trên.`, 'canh', 8000);
         if (ds.length > 1) thongBao(`Có ${ds.length} thư mục cùng tên – dùng thư mục sửa gần nhất. Muốn chọn thư mục khác thì dán link.`, 'canh', 8000);
         ds.sort((a, b) => (b.modifiedTime || '').localeCompare(a.modifiedTime || '')); id = ds[0].id;
         LS.dat('gd-link', `https://drive.google.com/drive/folders/${id}`);

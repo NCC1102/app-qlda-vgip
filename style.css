@@ -232,3 +232,7 @@ svg text{fill:var(--phu);font-size:11px}
   .anh-da,.anh-da.nho{width:100%}
   .da-dau.gon .anh-da{display:none}
 }
+/* 1.11.0 – nhiều dự án */
+.chon-du-an{max-width:240px;border:1px solid var(--vien);background:var(--the);border-radius:6px;padding:4px 6px;font-size:13px;color:var(--chu)}
+@media (max-width:760px){.chon-du-an{max-width:150px}}
+.td-bang{min-width:680px}
