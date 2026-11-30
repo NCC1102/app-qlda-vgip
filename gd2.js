@@ -183,18 +183,15 @@ function sinhViecQT(ma, batDau, nhom, tienTo) {
 Object.assign(MAU, {
   'ttr-thanh-toan-hd': {
     ten: 'Tờ trình tạm ứng / thanh toán / quyết toán hợp đồng', loai: 'Tờ trình', thuMuc: '03. Các văn bản\\03. Tờ trình',
-    mauThamKhao: ['03. Các văn bản\\03. Tờ trình\\2026.09.25. Thanh toán lần 1 và ký bổ sung phụ lục 01 HĐ 27-NT-2026-HĐTV-LD (ver5).docx',
-      '03. Các văn bản\\03. Tờ trình\\2026.09.28. Đề nghị thanh toán đợt 1 HĐ tư vấn GPMT KCN Văn Giang (ver1).docx'],
+    timTrong: ['03. Các văn bản\\03. Tờ trình'], tuKhoa: /thanh toan|tam ung|quyet toan/,
   },
   'ttr-lcnt': {
     ten: 'Tờ trình chủ trương, kế hoạch và kết quả lựa chọn nhà thầu', loai: 'Tờ trình', thuMuc: '03. Các văn bản\\03. Tờ trình',
-    mauThamKhao: ['06. Nhà thầu\\Nhà thầu trích đo GPMB\\Hồ sơ hoàn thiện trích đo 21.10\\A. Lựa chọn nhà thầu\\2026.10.21. 1. TTr chủ trương, kế hoạch gói thầu trích đo (ver2).docx',
-      '06. Nhà thầu\\Nhà thầu trích đo GPMB\\Hồ sơ hoàn thiện trích đo 21.10\\A. Lựa chọn nhà thầu\\2026.10.21. 6. TTr phê duyệt kết quả chỉ định thầu gói thầu trích đo (ver2).docx',
-      '03. Các văn bản\\03. Tờ trình\\2026.10.28. TTr bổ sung hồ sơ LCNT ký lại HĐ và điều chỉnh hóa đơn gói thầu trích đo ver1.docx'],
+    timTrong: ['03. Các văn bản\\03. Tờ trình', '06. Nhà thầu'], tuKhoa: /lcnt|lua chon nha thau|chi dinh thau|ke hoach (goi thau|lua chon)/,
   },
   'ttr-nvtc-dat': {
     ten: 'Tờ trình nộp nghĩa vụ tài chính đất đai (tiền thuê đất, tiền bảo vệ đất lúa, lệ phí trước bạ)', loai: 'Tờ trình', thuMuc: '03. Các văn bản\\03. Tờ trình',
-    mauThamKhao: ['03. Các văn bản\\03. Tờ trình\\2026.10.22. Đề xuất nộp nghĩa vụ tài chính đất đai KCN Văn Giang GĐ1 (ver1).docx'],
+    timTrong: ['03. Các văn bản\\03. Tờ trình'], tuKhoa: /nghia vu tai chinh|tien thue dat|bao ve dat lua/,
   },
 });
 const soNganHD = x => (x.so || 'HĐ mới').replace(/[\\/:*?"<>|]/g, '-');

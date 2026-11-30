@@ -1,4 +1,4 @@
-/* App QLDA KCN Văn Giang – tien-do.js (nạp sau app.js)
+/* App QLDA – tien-do.js (nạp sau app.js)
    1. Nhập file tiến độ mới (PL2 .xlsx): so sánh với tiến độ đang dùng, chọn thay đổi để áp dụng,
       lưu file vào đúng thư mục "02. Hồ sơ thực hiện dự án\02. Tiến độ triển khai\<ngày>".
    2. Lịch sử phiên bản tiến độ: chụp lại trước/sau mỗi lần cập nhật, so sánh 2 phiên bản, đường cơ sở trên Timeline.

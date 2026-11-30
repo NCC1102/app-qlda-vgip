@@ -1,3 +1,20 @@
+# ver13 – app 1.10.0 (30/11/2026) – Thông tin dự án, bộ mốc, chuẩn bị đa dự án (GĐ A)
+- **Tab "Dự án" (mới):** thông tin dự án đọc từ thư mục `00. Thông tin dự án` trong thư mục dự án:
+  - Thông số theo thời điểm đọc từ `thong-tin-du-an.xlsx` (sheet "Thông số": Ngày, Chỉ tiêu, Giá trị, Đơn vị, Loại số liệu, Căn cứ, Ghi chú). Mỗi lần thay đổi là một dòng mới; dòng cũ là lịch sử.
+  - Số chính của mỗi chỉ tiêu là số **Pháp lý** mới nhất (theo văn bản cơ quan nhà nước). Số Nội bộ/Dự kiến mới hơn mà khác thì hiện cạnh số chính và tô vàng; Kiểm tra số liệu có nhóm "Thông tin dự án" (lệch, chỉ tiêu ngoài danh mục, thiếu ngày, số Pháp lý thiếu căn cứ).
+  - Nút "Lịch sử" xem các lần thay đổi của từng chỉ tiêu; căn cứ có số hiệu khớp Sổ văn bản thì bấm mở được văn bản.
+  - Ảnh đại diện: ảnh mới nhất trong `00. Thông tin dự án\01. Ảnh đại diện` (app thu nhỏ, giữ trong trình duyệt để xem khi chưa kết nối).
+  - Phân loại dự án: mã, tên ngắn, loại hình (18 loại, 8 nhóm), dạng (khu / cao tầng / tuyến), bộ mốc, tình trạng. Đổi loại hình thì dạng và bộ mốc đổi theo mặc định.
+  - App tự đọc lại file khi kết nối và khi file thay đổi; nút "Đọc lại file" để đọc ngay.
+- **Bộ mốc 2 giai đoạn:** GĐ1 pháp lý – chuẩn bị, GĐ2 thi công – kinh doanh (bộ khu, năng lượng, tuyến). Mỗi mốc gắn mã thủ tục chuẩn: trạng thái tự lấy từ việc tiến độ có gắn mã, hoặc tab Toàn bộ dự án; bấm vào mốc để đặt tay (đã xong, dự kiến, không áp dụng).
+- **Tổng quan:** thẻ dự án ở đầu trang (ảnh, loại hình, TMĐT, vốn chủ, diện tích, số chỉ tiêu lệch, dải mốc).
+- **Chuẩn bị nhiều dự án:**
+  - Bỏ tên dự án ghi cứng: tên file báo cáo, xuất Excel, sao lưu, phiếu báo cáo tiến độ, tiêu đề trang lấy theo tên ngắn của dự án đang mở.
+  - Mẫu tờ trình tham khảo không còn ghi tên file cụ thể trong repo: app tự tìm file .docx mới nhất phù hợp trong chỉ mục hồ sơ của dự án (đặt riêng được bằng `D.caiDat.mauThamKhao`).
+  - Mã dự án tự lấy từ tên thư mục dạng `(N. MÃ) Tên`; loại hình tự đoán từ tên dự án nếu chưa chọn.
+- Sửa: khi mạng chậm, app có thể vẽ trang trước khi các file .js sau nạp xong (thiếu phần Toàn bộ dự án trên Tổng quan). Nay khởi động đợi mọi file nạp xong.
+- File mới: `danh-muc.js` (danh mục dùng chung), `du-an.js` (thông tin dự án).
+
 # ver12 – app 1.9.0 (28/11/2026) – Kiểm tra luật
 - **Tab "Kiểm tra luật":** đối chiếu căn cứ pháp lý app đang trích với cơ sở văn bản pháp luật của Hệ thống VBPL dự án BĐS (17 thẻ chuyên đề, khoảng 460 mục văn bản, 160 mốc):
   - Cơ sở đọc từ file `00. APP QLDA\vbpl-bds.json` trong thư mục dự án (không nằm trong repo). Bản đã đọc được giữ trong trình duyệt.

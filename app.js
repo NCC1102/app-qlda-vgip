@@ -1,8 +1,8 @@
 'use strict';
-/* App QLDA KCN Văn Giang – Giai đoạn 1
-   Dữ liệu: IndexedDB (đệm) + "00. APP QLDA\du-lieu.json" trong thư mục dự án (OneDrive). */
+/* App QLDA – quản lý dự án (dữ liệu mỗi dự án nằm trong thư mục dự án)
+   Dữ liệu: IndexedDB (đệm) + "00. APP QLDA\du-lieu.json" trong thư mục dự án (Google Drive). */
 
-const PHIEN_BAN_APP = '1.9.0';
+const PHIEN_BAN_APP = '1.10.0';
 
 /* ============================== tiện ích ============================== */
 const $ = (s, el = document) => el.querySelector(s);
@@ -67,23 +67,29 @@ const TT_VB = ['Dự thảo', 'Đã trình', 'Đã duyệt/ban hành', 'Đã nh�
 const TT_DOT = ['Chờ CV đề nghị', 'Chờ tờ trình', 'Đã trình', 'Đã chuyển tiền', 'Đang chi trả', 'Đã chi trả xong', 'Đã bàn giao'];
 const TT_PHIEU = { 'cho-soan': ['Chờ soạn', 'st-canh'], 'dang-soan': ['Đang soạn', 'st-lam'], 'da-soan': ['Đã soạn', 'st-xong'], 'loi': ['Lỗi', 'st-cham'] };
 
+// Mẫu tham khảo không ghi tên file cụ thể trong repo: app tự tìm trong chỉ mục hồ sơ của dự án đang mở
+// (file .docx mới nhất trong thư mục tìm, tên khớp từ khoá). Muốn chỉ định file thì đặt D.caiDat.mauThamKhao[mã mẫu] = [đường dẫn…].
 const MAU = {
   'ttr-chuyen-kinh-phi-bthc': {
     ten: 'Tờ trình chuyển kinh phí BTHT theo QĐ phê duyệt phương án', loai: 'Tờ trình',
-    thuMuc: '03. Các văn bản\\03. Tờ trình',
-    mauThamKhao: ['03. Các văn bản\\03. Tờ trình\\2026.10.29. Phê duyệt chuyển kinh phí BTHT theo QĐ 4719-QĐ-UBND và CV 230-CV-BQLDA (ver1).docx',
-      '03. Các văn bản\\03. Tờ trình\\Trình phê duyệt chi phí GPMB đợt 2 24.8.docx'],
+    thuMuc: '03. Các văn bản\\03. Tờ trình', timTrong: ['03. Các văn bản\\03. Tờ trình'], tuKhoa: /kinh phi bt|btht|chi phi gpmb|kinh phi gpmb/,
   },
   'bao-cao-tien-do': {
     ten: 'Báo cáo tiến độ dự án gửi Ban Lãnh đạo', loai: 'Báo cáo',
-    thuMuc: '02. Hồ sơ thực hiện dự án\\02. Tiến độ triển khai',
-    mauThamKhao: ['02. Hồ sơ thực hiện dự án\\02. Tiến độ triển khai\\2026.10.27\\2026.10.27. BC tien do KCN Van Giang ver4.docx'],
+    thuMuc: '02. Hồ sơ thực hiện dự án\\02. Tiến độ triển khai', timTrong: ['02. Hồ sơ thực hiện dự án\\02. Tiến độ triển khai'], tuKhoa: /bc tien do|bao cao tien do/,
   },
   'van-ban-tu-do': {
     ten: 'Văn bản khác theo yêu cầu (tờ trình, công văn…)', loai: 'Tờ trình',
-    thuMuc: '03. Các văn bản\\03. Tờ trình', mauThamKhao: [],
+    thuMuc: '03. Các văn bản\\03. Tờ trình', timTrong: [], tuKhoa: null,
   },
 };
+function mauThamKhaoCua(ma) {
+  const dat = D.caiDat.mauThamKhao?.[ma]; if (Array.isArray(dat)) return dat;
+  const m = MAU[ma]; if (!m?.tuKhoa || !CHI_MUC?.files) return [];
+  const goc = (m.timTrong || []).map(t => nfc(t) + '\\');
+  return CHI_MUC.files.filter(f => /\.docx$/i.test(f.p) && !/\\99\. Bản cũ\\|\\98\. /.test(nfc(f.p)) && goc.some(g => nfc(f.p).startsWith(g)) && m.tuKhoa.test(boDau(f.p.split('\\').pop())))
+    .sort((a, b) => (b.sua || '').localeCompare(a.sua || '')).slice(0, 3).map(f => f.p);
+}
 
 /* ============================== dữ liệu ============================== */
 function chuanHoa(d) {
@@ -314,7 +320,7 @@ async function ketNoiThuMuc(h) {
   FS.ketNoi = true; FS.canKetNoiLai = false; FS.xungDot = false;
   if (!h.isDrive) { await KHO.dat('thu-muc', h); await KHO.dat('drive', null); FS.driveCho = null; }
   let dung = false; try { await h.getDirectoryHandle('03. Các văn bản'); dung = true; } catch { }
-  if (!dung) thongBao(`Thư mục "${h.name}" không có "03. Các văn bản" — kiểm tra đã chọn đúng thư mục (1. VGIP) KCN Văn Giang chưa.`, 'canh', 8000);
+  if (!dung) thongBao(`Thư mục "${h.name}" không có "03. Các văn bản" — kiểm tra đã chọn đúng thư mục dự án chưa.`, 'canh', 8000);
   const f = await docJson(FS.app, 'du-lieu.json');
   if (f?.data?.viec) {
     FS.lanSuaFile = f.lastModified;
@@ -457,7 +463,7 @@ async function taoPhieu({ mau, tieuDe, noiDungNgan, doiTuong = null, duLieu = {}
     loai: 'phieu-yeu-cau-soan', phienBan: 1, id, ngayTao: new Date().toISOString(), mau, tenMau: m.ten, loaiVanBan: m.loai, tieuDe,
     tenFileGoiY: tenDocx, thuMucDich: thuMuc || m.thuMuc, duongDanGoc: D.caiDat.duongDanGoc,
     duAn: D.duAn, nguoiDeNghi: D.caiDat.toiLa ? tenNguoi(D.caiDat.toiLa) : '',
-    doiTuong, duLieu, canCu: canCu.filter(Boolean), mauThamKhao: m.mauThamKhao, yeuCauThem,
+    doiTuong, duLieu, canCu: canCu.filter(Boolean), mauThamKhao: mauThamKhaoCua(mau), yeuCauThem,
     trangThai: 'cho-soan', ketQua: null,
   };
   let noiLuu = '';
@@ -526,8 +532,8 @@ function phieuDot(id) {
 function phieuBaoCao() {
   const tk = thongKe();
   taoPhieu({
-    mau: 'bao-cao-tien-do', tieuDe: `Báo cáo tiến độ Dự án KCN Văn Giang đến ngày ${fmtNgay(homNay())}`,
-    noiDungNgan: 'BC tiến độ KCN Văn Giang',
+    mau: 'bao-cao-tien-do', tieuDe: `Báo cáo tiến độ Dự án ${tenDA()} đến ngày ${fmtNgay(homNay())}`,
+    noiDungNgan: `BC tiến độ ${tenDA()}`,
     duLieu: {
       ngaySoLieu: homNay(), tienDoThucTe: Math.round(tk.thucTe), tienDoKeHoach: Math.round(tk.keHoach),
       moc: D.moc.map(m => ({ ...m, trangThai: trangThaiMoc(m)[0] })),
@@ -599,12 +605,12 @@ async function xuatExcel() {
     hang.push([`${n.ma}. ${n.ten}`]);
     for (const v of D.viec.filter(v => v.nhom === n.ma)) hang.push([v.tt, v.ten, v.batDau, v.ketThuc, v.soNgay, v.chuTri, v.phoiHop, tenNguoi(v.giaoCho), trangThai(v), pctThucTe(v), pctKeHoach(v), v.moc, v.ghiChu]);
   }
-  const ten = `${tenNgayFile()}. Tien do KCN Van Giang (xuat tu app)`;
+  const ten = `${tenNgayFile()}. Tien do ${tenDAFile()} (xuat tu app)`;
   try {
     await napThuVien('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
     const wb = XLSX.utils.book_new();
     const tdHang = hang.map((r, i) => i === 0 ? r : r.map((c, j) => (j === 2 || j === 3) && hopLeNgay(c) ? new Date(c + 'T00:00:00') : c));
-    const ws = XLSX.utils.aoa_to_sheet([['BẢNG TIẾN ĐỘ DỰ ÁN KCN VĂN GIANG – GIAI ĐOẠN 1'], [`Cập nhật đến ngày ${fmtNgay(homNay())}`], [], ...tdHang], { cellDates: true, dateNF: 'dd/mm/yyyy' });
+    const ws = XLSX.utils.aoa_to_sheet([[`BẢNG TIẾN ĐỘ DỰ ÁN ${(D.duAn.ten || tenDA()).toUpperCase()}`], [`Cập nhật đến ngày ${fmtNgay(homNay())}`], [], ...tdHang], { cellDates: true, dateNF: 'dd/mm/yyyy' });
     ws['!cols'] = [{ wch: 5 }, { wch: 60 }, { wch: 11 }, { wch: 11 }, { wch: 8 }, { wch: 22 }, { wch: 22 }, { wch: 18 }, { wch: 11 }, { wch: 8 }, { wch: 8 }, { wch: 6 }, { wch: 40 }];
     XLSX.utils.book_append_sheet(wb, ws, 'Tiến độ');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Mốc', 'Thời hạn', 'Nội dung', 'Trạng thái'], ...D.moc.map(m => [m.id, fmtNgay(m.han), m.noiDung, trangThaiMoc(m)[0]])]), 'Mốc chính');
@@ -626,16 +632,16 @@ async function xuatExcel() {
 function xuatHtmlXem() {
   const tk = thongKe(), th = D.gpmb.tongHop, t = homNay();
   const st = s => `<span style="padding:1px 7px;border-radius:9px;font-size:12px;background:${{ 'Đã xong': '#e3f3ea', 'Đang làm': '#e5eef8', 'Chậm TĐ': '#fbe6e6', 'Chưa làm': '#eef0f3' }[s]};color:${{ 'Đã xong': '#2e8b57', 'Đang làm': '#2f6aa3', 'Chậm TĐ': '#c62828', 'Chưa làm': '#6b7785' }[s]}">${s}</span>`;
-  const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Báo cáo nhanh KCN Văn Giang ${fmtNgay(t)}</title>
+  const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Báo cáo nhanh ${esc(tenDA())} ${fmtNgay(t)}</title>
 <style>body{font-family:"Times New Roman",serif;margin:0;padding:16px;color:#1d2733;background:#fff;font-size:15px}h1{font-size:19px;margin:0 0 4px}h2{font-size:16px;margin:20px 0 8px;color:#1f4e79}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.k div{border:1px solid #dde3ea;border-radius:8px;padding:8px}.k b{display:block;font-size:20px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #e5e9ee;padding:5px;text-align:left;vertical-align:top}th{background:#f1f4f8}.g{color:#5b6876;font-size:13px}pre{white-space:pre-wrap;font-family:inherit;background:#f4f6f9;padding:10px;border-radius:6px}</style></head><body>
-<h1>Dự án KCN Văn Giang – Giai đoạn 1</h1><div class="g">Báo cáo nhanh, dữ liệu đến ngày ${fmtNgay(t)} (xuất từ App QLDA).</div>
+<h1>Dự án ${esc(D.duAn.ten || tenDA())}</h1><div class="g">Báo cáo nhanh, dữ liệu đến ngày ${fmtNgay(t)} (xuất từ App QLDA).</div>
 <h2>Tin nhắn tóm tắt</h2><pre>${esc(taoZalo())}</pre>
 <div class="k"><div>Tiến độ thực hiện<b>${Math.round(tk.thucTe)}%</b><span class="g">Kế hoạch ${Math.round(tk.keHoach)}%</span></div><div>Việc chậm<b>${tk.cham.length}</b></div><div>GPMB đã chi trả<b>${fmtHa(th.chiTraHa)} ha</b><span class="g">/ ${fmtHa(th.tongHa)} ha</span></div><div>Kinh phí BTHT theo QĐ<b>${tyDong(tk.tongKinhPhi)}</b></div></div>
 <h2>Mốc chính</h2><table><tr><th>Mốc</th><th>Hạn</th><th>Nội dung</th><th>Tình trạng</th></tr>${D.moc.map(m => `<tr><td>${m.id}</td><td>${fmtNgay(m.han)}</td><td>${esc(m.noiDung)}</td><td>${trangThaiMoc(m)[0]}</td></tr>`).join('')}</table>
 <h2>GPMB theo quyết định phê duyệt phương án</h2><table><tr><th>Đợt</th><th>QĐ</th><th>Diện tích (m²)</th><th>Kinh phí (đ)</th><th>Hạn chi trả</th><th>Trạng thái</th></tr>${D.gpmb.dot.map(x => `<tr><td>${esc(x.ten)}</td><td>${esc(x.qdSo)} ngày ${fmtNgay(x.qdNgay)}</td><td>${fmtSo(x.dienTich, 1)}</td><td>${fmtSo(tongDot(x))}</td><td>${fmtNgay(hanChiTra(x))}</td><td>${esc(x.trangThai)}</td></tr>`).join('')}</table>
 <h2>Bảng tiến độ</h2><table><tr><th>TT</th><th>Công việc</th><th>Thời gian</th><th>Chủ trì</th><th>Tình trạng</th></tr>${D.nhom.map(n => `<tr><th colspan="5">${n.ma}. ${esc(n.ten)}</th></tr>` + D.viec.filter(v => v.nhom === n.ma).map(v => `<tr><td>${v.tt}</td><td>${esc(v.ten)}${v.moc ? ` <b style="color:#c62828">${v.moc}</b>` : ''}</td><td>${fmtNgay(v.batDau)} – ${fmtNgay(v.ketThuc)}</td><td>${esc(v.chuTri)}</td><td>${st(trangThai(v))} ${pctThucTe(v)}%</td></tr>`).join('')).join('')}</table>
 </body></html>`;
-  luuBaoCao(`${tenNgayFile()}. Bao cao nhanh KCN Van Giang.html`, html, 'text/html');
+  luuBaoCao(`${tenNgayFile()}. Bao cao nhanh ${tenDAFile()}.html`, html, 'text/html');
 }
 
 /* ============================== khung hiển thị ============================== */
@@ -673,6 +679,7 @@ function render() {
   const winY = window.scrollY;
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === UI.view));
   $('#ten-du-an').textContent = D.duAn.ten || '';
+  const tenTab = 'QLDA ' + (D.duAn.tenNgan || D.duAn.ten || ''); if (document.title !== tenTab.trim()) document.title = tenTab.trim();
   const VE = { 'tong-quan': veTongQuan, 'tien-do': veTienDo, gpmb: veGpmb, 'hop-dong': veHopDong, 'ban-ve': veBanVe, 'van-ban': veVanBan, 'giao-viec': veGiaoViec, 'bao-cao': veBaoCao, 'cai-dat': veCaiDat, ...(window.VE_THEM || {}) };
   $('#view').innerHTML = (VE[UI.view] || veTongQuan)();
   veDrawer(); veDongBo(); capNhatDatalist();
@@ -1050,7 +1057,7 @@ function veCaiDat() {
     ${FS.xungDot ? `<div class="canh-hop">File du-lieu.json đã bị thay đổi ở nơi khác (máy khác qua OneDrive?). Chọn bản giữ lại:<div class="cong-cu" style="margin:8px 0 0"><button class="nut" data-act="tai-lai">Dùng bản trong thư mục</button><button class="nut xoa" data-act="giu-ban-may">Ghi đè bằng bản trên máy này</button></div></div>` : ''}
     <div class="cong-cu">${FS.canKetNoiLai ? '<button class="nut chinh" data-act="ket-noi-lai">Kết nối lại</button>' : ''}<button class="nut ${FS.ketNoi || FS.canKetNoiLai ? '' : 'chinh'}" data-act="chon-thu-muc" ${ho ? '' : 'disabled'}>Chọn thư mục dự án…</button>${FS.ketNoi ? '<button class="nut" data-act="tai-lai">Tải lại từ thư mục</button><button class="nut" data-act="quet">Quét hồ sơ</button>' : ''}</div>
     ${ho ? '' : '<p class="canh-pt nho">Trình duyệt này không hỗ trợ truy cập thư mục. Dùng Microsoft Edge hoặc Google Chrome trên máy tính.</p>'}
-    <p class="muted nho">Chọn đúng thư mục <b>(1. VGIP) KCN Văn Giang</b> trong OneDrive. App ghi dữ liệu vào thư mục con <b>${esc(D.caiDat.thuMucApp)}</b>. Ngoài ra chỉ <b>thêm file mới</b> khi bạn chọn (file tiến độ nhập vào thư mục Tiến độ triển khai); không ghi đè, không sửa, không di chuyển hồ sơ khác.</p>
+    <p class="muted nho">Chọn đúng thư mục dự án dạng <b>(N. MÃ) Tên dự án</b> trên Google Drive / OneDrive. App ghi dữ liệu vào thư mục con <b>${esc(D.caiDat.thuMucApp)}</b>. Ngoài ra chỉ <b>thêm file mới</b> khi bạn chọn (file tiến độ nhập vào thư mục Tiến độ triển khai); không ghi đè, không sửa, không di chuyển hồ sơ khác.</p>
     <div class="form"><label class="rong">Đường dẫn đầy đủ của thư mục dự án (để chép đường dẫn, lệnh cho Claude)<input data-sua="caiDat" data-f="duongDanGoc" value="${esc(D.caiDat.duongDanGoc)}"></label></div></div>
   ${typeof veCaiDatDrive === 'function' ? veCaiDatDrive() : ''}
   <div class="the"><h3>Người dùng và đơn vị</h3><div class="form">
@@ -1290,7 +1297,7 @@ const HD = {
   quet() { quetThuMuc(); }, 'nhap-chi-muc'() { nhapChiMuc(); },
   'vao-so'(el) { vaoSo(el.dataset.p); render(); },
   'xuat-excel'() { xacNhanTruocBaoCao(xuatExcel); }, 'xuat-html'() { xacNhanTruocBaoCao(xuatHtmlXem); },
-  'sao-luu'() { taiVe(`${tenNgayFile()}. Sao luu du lieu QLDA KCN Van Giang.json`, JSON.stringify(D, null, 1), 'application/json'); },
+  'sao-luu'() { taiVe(`${tenNgayFile()}. Sao luu du lieu QLDA ${tenDAFile()}.json`, JSON.stringify(D, null, 1), 'application/json'); },
   'khoi-phuc'() { chonFileJson(obj => { if (!obj.viec) return thongBao('File không phải dữ liệu App QLDA.', 'loi'); if (!confirm('Thay toàn bộ dữ liệu hiện tại bằng file này?')) return; D = chuanHoa(obj); luu(); render(); thongBao('Đã khôi phục dữ liệu.'); }); },
   'khoi-phuc-goc'() { if (!confirm('Xoá dữ liệu trên trình duyệt và nạp lại dữ liệu gốc? (File du-lieu.json trong thư mục không bị xoá; khi kết nối lại, bản trong thư mục sẽ được dùng.)')) return; D = chuanHoa(structuredClone(window.DU_LIEU_GOC)); KHO.dat('du-lieu', D); FS.ketNoi = false; FS.canKetNoiLai = true; render(); },
   'cap-nhat-phieu'() { capNhatKetQuaPhieu(); },
@@ -1395,6 +1402,8 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
 /* ============================== khởi động ============================== */
 (async function khoiDong() {
   if (!window.DU_LIEU_GOC) { document.body.innerHTML = '<p style="padding:20px">Thiếu file du-lieu-goc.js.</p>'; return; }
+  // Đợi mọi file .js nạp xong (các file sau bọc chuanHoa, veTongQuan, ketNoiThuMuc…) rồi mới đọc dữ liệu, vẽ, kết nối.
+  if (document.readyState === 'loading') await new Promise(ok => document.addEventListener('DOMContentLoaded', ok, { once: true }));
   const luuMay = await KHO.lay('du-lieu');
   D = chuanHoa(luuMay && luuMay.viec ? luuMay : structuredClone(window.DU_LIEU_GOC));
   CHI_MUC = (await KHO.lay('chi-muc')) || null;
