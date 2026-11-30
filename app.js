@@ -2,7 +2,7 @@
 /* App QLDA – quản lý dự án (dữ liệu mỗi dự án nằm trong thư mục dự án)
    Dữ liệu: IndexedDB (đệm) + "00. APP QLDA\du-lieu.json" trong thư mục dự án (Google Drive). */
 
-const PHIEN_BAN_APP = '1.12.0';
+const PHIEN_BAN_APP = '1.13.0';
 
 /* ============================== tiện ích ============================== */
 const $ = (s, el = document) => el.querySelector(s);

@@ -1,3 +1,11 @@
+# ver16 – app 1.13.0 (30/11/2026) – Văn bản, hợp đồng theo mốc dự án
+- **Mỗi mốc dự án tự gợi ý văn bản và hợp đồng liên quan** theo trích yếu, số hiệu văn bản và nội dung hợp đồng (VD: QHPK 1/2000 ↔ văn bản "QHPK", "1/2000" và hợp đồng lập quy hoạch phân khu; Chủ trương đầu tư ↔ QĐ chấp thuận CTĐT; Khởi công ↔ văn bản "khởi công").
+- **Văn bản kết quả (★):** QĐ phê duyệt, TB kết quả thẩm định, giấy phép… do cơ quan nhà nước gửi đến → mốc tự tính "Đã xong" theo ngày văn bản. Thứ tự lấy trạng thái: đặt tay → văn bản kết quả → việc tiến độ có mã → tab Toàn bộ dự án.
+- **Tab Dự án:** bảng "Hồ sơ theo mốc" (mốc, trạng thái, văn bản, hợp đồng – bấm để mở ngăn văn bản/hợp đồng); dải mốc ghi số VB, HĐ của từng mốc.
+- **Hộp mốc** (bấm vào mốc): danh sách văn bản, hợp đồng; "Là kết quả", "Bỏ" gợi ý sai, gắn thêm văn bản/hợp đồng, hiện lại gợi ý đã bỏ.
+- **Ngăn văn bản, hợp đồng:** mục "Mốc dự án" – xem mốc đang gắn, gắn vào mốc khác, bỏ khỏi mốc.
+- Dữ liệu gắn tay lưu ở `D.duAn.mocLK`. File mới: `moc-lien-ket.js`.
+
 # ver15 – app 1.12.0 (30/11/2026) – Màn Các dự án, phân hệ theo loại hình (GĐ C)
 - **Màn "Các dự án"** (nút đầu thanh trên, hiện khi Sổ dự án có từ 2 dự án):
   - Thẻ từng dự án: ảnh đại diện, mã, loại hình, tình trạng, 3 chỉ tiêu chính hiện hành, thanh tiến độ (thực tế và kế hoạch), dải mốc giai đoạn hiện tại kèm mốc tiếp theo, cảnh báo việc chậm và chỉ tiêu lệch; nút Mở dự án / Đưa vào app.

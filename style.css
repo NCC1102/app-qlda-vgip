@@ -253,3 +253,15 @@ svg text{fill:var(--phu);font-size:11px}
 .cda-chan{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
 .cda-bang .num{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.cda-luoi{grid-template-columns:1fr}}
+/* 1.13.0 – văn bản, hợp đồng theo mốc */
+.moc-da .moc em.moc-lk{font-style:normal;font-size:10.5px;color:var(--chinh2);background:var(--nhat);border-radius:8px;padding:0 6px}
+a.moc-kq{font-weight:600}
+.moc-h{margin:12px 0 4px;font-size:13px}
+.moc-ds{margin:0;padding:0 0 0 16px;font-size:13px;max-height:260px;overflow:auto}
+.moc-ds li{margin:3px 0}
+.moc-nut{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.moc-bang{table-layout:fixed;min-width:640px}
+.moc-bang td div{margin:1px 0;overflow-wrap:anywhere}
+.moc-ngan{border-top:1px solid var(--vien);margin-top:14px;padding-top:4px}
+.moc-ngan .chip a{color:inherit;text-decoration:none}
+.moc-bang a,.moc-ds a{text-decoration:none} .moc-bang a:hover,.moc-ds a:hover{text-decoration:underline}
